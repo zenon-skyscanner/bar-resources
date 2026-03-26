@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code: Memory & Projects | BAR Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+  :root {
+    --sky-blue: #0770e3;
+    --sky-dark: #042759;
+    --sky-midnight: #111236;
+    --sky-light: #e1f5fe;
+    --sky-green: #00a698;
+    --sky-white: #ffffff;
+    --sky-grey: #68697f;
+  }
+
+  .reveal {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--sky-dark);
+  }
+
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--sky-midnight);
+    text-transform: none;
+    letter-spacing: -0.02em;
+  }
+
+  .reveal h1 { font-size: 1.8em; }
+  .reveal h2 { font-size: 1.3em; margin-bottom: 0.3em; }
+  .reveal h3 { font-size: 0.9em; color: var(--sky-blue); }
+
+  .reveal p, .reveal li {
+    font-size: 0.6em;
+    line-height: 1.4;
+    color: var(--sky-dark);
+  }
+
+  .reveal .subtitle {
+    font-size: 0.85em;
+    color: var(--sky-grey);
+    margin-top: 0.3em;
+  }
+
+  .reveal .badge {
+    display: inline-block;
+    background: var(--sky-blue);
+    color: white;
+    padding: 0.15em 0.6em;
+    border-radius: 20px;
+    font-size: 0.55em;
+    font-weight: 600;
+    margin-bottom: 0.5em;
+  }
+
+  .reveal .badge.green { background: var(--sky-green); }
+  .reveal .badge.dark { background: var(--sky-midnight); }
+
+  .reveal section {
+    text-align: left;
+    padding: 0 30px;
+  }
+
+  .reveal .title-slide {
+    text-align: center;
+  }
+
+  .reveal .title-slide h1 {
+    color: var(--sky-blue);
+    margin-bottom: 0.1em;
+  }
+
+  .reveal .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .reveal .columns.three {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .reveal .card {
+    background: var(--sky-light);
+    border-radius: 10px;
+    padding: 14px 18px;
+    border-left: 4px solid var(--sky-blue);
+  }
+
+  .reveal .card.green { border-left-color: var(--sky-green); }
+  .reveal .card.dark { border-left-color: var(--sky-midnight); }
+
+  .reveal .card h3 {
+    margin: 0 0 4px 0;
+    font-size: 0.7em;
+  }
+
+  .reveal .card p, .reveal .card li {
+    font-size: 0.5em;
+    margin: 0;
+  }
+
+  .reveal .card ul {
+    margin: 4px 0 0 0;
+    padding-left: 1.2em;
+  }
+
+  .reveal code {
+    background: #f0f1f5;
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: var(--sky-blue);
+  }
+
+  .reveal .tree {
+    background: var(--sky-midnight);
+    color: #e0e0e0;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.48em;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .reveal .tree .comment {
+    color: var(--sky-grey);
+    font-style: italic;
+  }
+
+  .reveal .tree .highlight {
+    color: #05d2ff;
+  }
+
+  .reveal .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+
+  .reveal .flow-step {
+    background: var(--sky-light);
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-align: center;
+    font-size: 0.5em;
+    font-weight: 600;
+    color: var(--sky-dark);
+    min-width: 110px;
+  }
+
+  .reveal .flow-arrow {
+    font-size: 1.2em;
+    color: var(--sky-blue);
+  }
+
+  .reveal .tip {
+    background: #e8f8f5;
+    border-left: 4px solid var(--sky-green);
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin-top: 10px;
+    font-size: 0.5em;
+  }
+
+  .reveal .tip strong {
+    color: var(--sky-green);
+  }
+
+  .reveal .end-slide {
+    text-align: center;
+  }
+
+  .reveal .end-slide h2 {
+    color: var(--sky-blue);
+  }
+
+  .reveal .table-wrap {
+    margin-top: 8px;
+  }
+
+  .reveal table {
+    font-size: 0.5em;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .reveal table th {
+    background: var(--sky-midnight);
+    color: white;
+    padding: 7px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .reveal table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .reveal table tr:nth-child(even) td {
+    background: #f8f9fc;
+  }
+
+  .reveal .footer {
+    position: fixed;
+    bottom: 16px;
+    left: 40px;
+    font-size: 0.4em;
+    color: var(--sky-grey);
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section class="title-slide">
+  <div class="badge">BAR Levelling Up</div>
+  <h1>Claude Code in VS Code</h1>
+  <p class="subtitle">Memory, Context & Project Structure for Analysts</p>
+  <p style="font-size:0.55em; color:var(--sky-grey); margin-top:2em;">BAR Team &middot; March 2026</p>
+</section>
+
+<!-- SLIDE 2: The Three Layers of Context -->
+<section>
+  <div class="badge">Core Concept</div>
+  <h2>How Claude Knows What You Need</h2>
+  <p>Claude reads context from three layers &mdash; think of them as concentric circles:</p>
+
+  <div class="columns three">
+    <div class="card dark">
+      <h3>Global</h3>
+      <p><code>~/.claude/CLAUDE.md</code></p>
+      <ul>
+        <li>Your identity & preferences</li>
+        <li>Applies to <strong>all</strong> projects</li>
+        <li>"I'm in BAR, I use Python & SQL"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Project</h3>
+      <p><code>your-folder/CLAUDE.md</code></p>
+      <ul>
+        <li>Tables, metrics, business rules</li>
+        <li>Applies when you <strong>open that folder</strong></li>
+        <li>"Hotel revenue = net_revenue"</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h3>Memory</h3>
+      <p><code>~/.claude/projects/.../memory/</code></p>
+      <ul>
+        <li>Persists across conversations</li>
+        <li>Claude learns over time</li>
+        <li>"Remember: always filter bots"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>Tip:</strong> Global = who you are everywhere. Project CLAUDE.md = rules for this work. Memory = things Claude learns from working with you.
+  </div>
+</section>
+
+<!-- SLIDE 3: Folder Structure -->
+<section>
+  <div class="badge green">Setup</div>
+  <h2>Recommended Folder Structure</h2>
+  <p>Open a dedicated folder in VS Code for your analytics work. Claude scopes memory per folder automatically.</p>
+
+  <div class="columns">
+    <div>
+      <div class="tree">
+        <span class="highlight">~/bar-analytics/</span><br>
+        ├── <span class="highlight">CLAUDE.md</span> <span class="comment">&larr; tables, metrics, rules</span><br>
+        ├── queries/ <span class="comment">&larr; SQL files</span><br>
+        ├── scripts/ <span class="comment">&larr; Python scripts</span><br>
+        ├── outputs/ <span class="comment">&larr; CSVs, charts</span><br>
+        └── notebooks/ <span class="comment">&larr; Jupyter</span><br>
+        <br>
+        <span class="highlight">~/.claude/</span><br>
+        ├── <span class="highlight">CLAUDE.md</span> <span class="comment">&larr; global prefs</span><br>
+        └── templates/ <span class="comment">&larr; PPTX templates</span>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:10px;">
+        <h3>What goes where?</h3>
+        <ul>
+          <li><strong>Global CLAUDE.md</strong> &mdash; "I'm BAR, I use Python"</li>
+          <li><strong>Project CLAUDE.md</strong> &mdash; table names, metric definitions, join logic, gotchas</li>
+          <li><strong>Memory</strong> &mdash; builds up automatically as you work</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h3>Multiple projects?</h3>
+        <ul>
+          <li>Each folder = separate Claude context</li>
+          <li>Open <code>bar-analytics/</code> for analysis</li>
+          <li>Open <code>my-app/</code> for code projects</li>
+          <li>Global CLAUDE.md carries across both</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: Day-to-Day Workflow -->
+<section>
+  <div class="badge dark">In Practice</div>
+  <h2>Day-to-Day as a BAR Analyst</h2>
+
+  <div class="flow">
+    <div class="flow-step">Open <code>bar-analytics/</code><br>in VS Code</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step"><code>Cmd+Esc</code><br>opens Claude</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Ask your question<br>naturally</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Claude knows your<br>tables & rules</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>What you say</th>
+          <th>What Claude already knows</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>"Hotel sessions in UK last week"</td>
+          <td>Uses <code>v_hotel_session_metrics</code>, filters market = UK</td>
+        </tr>
+        <tr>
+          <td>"Revenue trend by partner"</td>
+          <td>Uses <code>w_hotel_summary_aggregated</code>, groups by partner</td>
+        </tr>
+        <tr>
+          <td>"Remember: always exclude test bookings"</td>
+          <td>Saves to memory &mdash; applies in future conversations</td>
+        </tr>
+        <tr>
+          <td>"Create a deck with these findings"</td>
+          <td>Uses your Skyscanner PPTX template from <code>~/.claude/templates/</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>Key takeaway:</strong> Set up once, benefit forever. The more you add to your project CLAUDE.md and memory, the less you repeat yourself.
+  </div>
+</section>
+
+</div><!-- /slides -->
+<div class="footer">BAR &middot; Claude Code Guide &middot; 2026</div>
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    width: 1100,
+    height: 750,
+    margin: 0.04,
+    transition: 'slide',
+    backgroundTransition: 'fade'
+  });
+</script>
+</body>
+</html>
